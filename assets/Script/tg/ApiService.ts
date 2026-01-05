@@ -1,5 +1,4 @@
 
-import { log } from "console";
 import { AssistCtr } from "../Assist/AssistCtr";
 import NameTs from "../common/NameTs";
 import { BuyType, REWARD_TYPE } from "../common/PropConst";

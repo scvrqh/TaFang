@@ -1,4 +1,4 @@
-import { log } from "console";
+
 import baseTs from "../base/baseTs";
 import Marquee from "../model/Marquee";
 import { TimeTools } from "../util/TimeTools";

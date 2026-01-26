@@ -69,6 +69,9 @@ export default class pageTs {
 
         /**奖励弹窗 */
         GameRewardPro: "GameRewardPro",
+
+        /**挖矿 */
+        GameMining: "GameMining",
     }
 
 
@@ -142,6 +145,8 @@ export default class pageTs {
         /**通行证 */
         GamePass: "prefab/pop/gamePass",
 
+        /**挖矿 */
+        GameMining: "prefab/pop/gameMining",
     }
 
 

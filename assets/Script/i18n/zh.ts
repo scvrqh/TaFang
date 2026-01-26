@@ -23,7 +23,7 @@ export const languages: languagesData = {
         'sell': '出售',
         'withdrawableBalance': '可提现余额',
         'withdrawalMin': '满${0}TON可提现',
-        'withdrawalMinAZEN': '满${0}AZEN可提现',
+        'withdrawalMinAZEN': '满${0}$AZEN可提现',
         'walletBinding': '钱包绑定',
         'unlinkWallet': '你没有任何与钱包的连接',
         'connect': '连接钱包',
@@ -91,7 +91,8 @@ export const languages: languagesData = {
 
         'ad': '广告',
         'rule': '规则',
-        'ruleDesc': '1.只能通过此界面的广告门户累积进度获得奖励\n\n2.通过完整观看广告可以积累进度\n\n3.每增加一次进度，可以积攒随机数量的奖励\n\n4.进度完成后，奖励将进入钱包余额\n\n5.只有成功邀请新玩家加入游戏，才可以获得超级加倍机会\n\n6.每天仅有1次超级加倍机会',
+        'ruleDesc': '1.只能通过此界面的广告门户累积进度获得奖励\n\n2.通过完整观看广告可以积累进度\n\n3.每增加一次进度，可以积攒随机数量的奖励\n\n4.进度完成后，奖励将进入钱包余额\n\n5.可以消耗50万CT币立即获得一次奖励。每日3次。每次间隔4个小时',
+        'ruleDesc2': '1、每次有玩家提现，奖池内就会对应增加积累金额\n2、每周日24点结算奖池\n3、奖池结算时依据签到人数平分奖池金额',
 
         'CardBag': '卡包',
         'Card': '卡片',
@@ -337,6 +338,8 @@ export const languages: languagesData = {
         'noEmptySpace': '沒有空位了',
         'noEmptySpace2': '先把炮塔合成或回收吧！',
 
+        "pay": "支付",
+        'aZen': '$AZEN',
     },
 
     'guide': {

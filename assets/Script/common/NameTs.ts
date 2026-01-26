@@ -297,4 +297,7 @@ export default class NameTs {
 
     //购买一日vip成功
     static BUY_ONEDAYVIP_SUCCESS = "BUY_ONEDAYVIP_SUCCESS";
+
+    //更新ct币数量
+    static UPDATE_PRODUCT_NUM = "UPDATE_PRODUCT_NUM";
 }

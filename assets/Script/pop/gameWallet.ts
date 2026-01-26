@@ -4,6 +4,7 @@ import { updateType } from "../common/faceTs";
 import NameTs from "../common/NameTs";
 import pageTs from "../common/pageTs";
 import pool from "../common/pool";
+import { PlatformType } from "../ctrl/Platform_Type";
 import { t } from "../Language/LanguageData";
 import { UrlConst } from "../server/UrlConst";
 import XMSDK from "../server/xmsdk_cocos/XMSDK";
@@ -18,6 +19,10 @@ import util from "../util/util";
 const { ccclass, property } = cc._decorator;
 @ccclass
 export default class gameWallet extends baseTs {
+    @property(cc.Node)
+    private icon_ton: cc.Node = null;
+    @property(cc.Node)
+    private icon_azen: cc.Node = null;
 
     @property(cc.Label)
     private lable_myGold: cc.Label = null;
@@ -57,6 +62,14 @@ export default class gameWallet extends baseTs {
     }
 
     init(data) {
+        if (window?.platform_type == PlatformType.azen) {
+            this.icon_ton.active = false;
+            this.icon_azen.active = true;
+        }
+        else {
+            this.icon_ton.active = true;
+            this.icon_azen.active = false;
+        }
 
         let userData = util.userData;
         this.lable_myGold.string = String(userData.coin);

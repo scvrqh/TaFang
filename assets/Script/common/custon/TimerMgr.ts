@@ -33,7 +33,7 @@ declare global {
     }
 
     type TimerName =
-        'mining';
+        'mining' | 'mining_direct';
 }
 
 /**计时器管理器 */
@@ -246,4 +246,21 @@ export default class TimerMgr {
             }
         }
     }
+
+    /**
+    * 判断是否存在指定名称的计时器
+    *
+    * @param name 计时器名称
+    * @returns 如果存在指定名称的计时器则返回 true，否则返回 false
+    */
+    isTimer(name: TimerName): boolean {
+        // 获取已有的计时器
+        let timer = this.timerMap.get(name);
+        // 如果已有计时器，则清除并删除
+        if (timer) {
+            return true;
+        }
+        return false;
+    }
+
 }

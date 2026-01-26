@@ -1,4 +1,3 @@
-import { log } from "console";
 import { bulletInfo, gameState } from "../../common/faceTs";
 import NameTs from "../../common/NameTs";
 import pageTs from "../../common/pageTs";

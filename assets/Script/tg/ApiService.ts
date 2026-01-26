@@ -2,6 +2,8 @@
 import { AssistCtr } from "../Assist/AssistCtr";
 import NameTs from "../common/NameTs";
 import { BuyType, REWARD_TYPE } from "../common/PropConst";
+import { AZEN_Ctrl } from "../ctrl/AZEN_Ctrl";
+import { PaymentFrom, PlatformType } from "../ctrl/Platform_Type";
 import { t } from "../Language/LanguageData";
 import PageManage from "../PageManage";
 import { TimeTools } from "../util/TimeTools";
@@ -738,6 +740,7 @@ declare global {
    * 签到奖池
    */
   interface CheckInInfoData extends ApiResponse {
+    azenpool: number;//奖池金额
     pool: number;//奖池金额
     cd: number;//剩余时间(秒)
     signcnt: number; //签到人数
@@ -1038,6 +1041,15 @@ declare global {
     today_super: number;
     /** 为1表示当前加倍状态从普通升级到超级 */
     auto_up: number;
+
+    /** 直接领取价格 */
+    direct_collection_price: number;
+    /** 直接领取次数 */
+    direct_collection_times: number;
+    /** 直接领取间隔 */
+    direct_collection_interval: number;
+    /** 当前直接领取次数 */
+    current_direct_times: number
   }
 
   /**
@@ -1063,6 +1075,28 @@ declare global {
     data: MiningInfo;
     rewardnum: number;
     success: boolean;
+  }
+
+  /**
+   * 领取挖矿奖励响应结构
+   */
+  interface MiningDirectRewardResponse extends ApiResponse {
+    data: {
+      uid: number;
+      power: number;
+      ts: number;
+      max_power: number;
+      reward_num: number;
+      coin_type: string;
+      double_status: number;
+      today_super: number;
+      auto_up: number;
+      game_coin: number;
+    };
+    game_coin: number;
+    rewardnum: number;
+    success: boolean;
+    
   }
 
   /**
@@ -1453,6 +1487,16 @@ declare global {
   interface ExchangeTaskRewardResponse extends UserDataResponse {
     // 继承自 UserDataResponse，已包含 userdata
   }
+
+  /**
+   * azen 汇率响应结构
+   */
+  interface AzenRateResponse extends ApiResponse {
+    data: {
+      /** 汇率 */
+      azen_price: number,
+    };
+  }
 }
 
 //#region 枚举
@@ -1642,9 +1686,10 @@ export class ApiService {
    * @param openId 用户OpenID
    * @param initData 初始化数据
    * @param iid 邀请者的uid    
+   * @param loginType 登录类型
    * @returns 返回包含token的对象
    */
-  async login(openId: string, initData: string, iid?: number, loginType?: string): Promise<LoginResponse> {
+  async login(openId: string, initData: string, iid?: number, loginType?: string, nick?: string, icon?: string): Promise<LoginResponse> {
     openId = String(openId)
     iid = !iid ? 0 : Number(iid);
     const response = await this.http.post<LoginResponse>('/logintg', {
@@ -1652,6 +1697,8 @@ export class ApiService {
       iid,
       init_data: initData,
       login_type: loginType,
+      nick,
+      icon
     });
     if (response && response?.response && response.response?.success) {
       this.http.setAuthToken(response.response.data.jwt);
@@ -1800,11 +1847,14 @@ export class ApiService {
    * @param walletAddress 提现地址
    * @returns 提交结果
    */
-  async submitWithdraw(a: number, channel?: ChannelType) {
+  async submitWithdraw(a: number, channel?: ChannelType | PaymentFrom) {
     let ts = TimeTools._ins.getNowTime()
     let nonce = Tools.getSuiJiNonce();
     let addr = WalletMgr.ins.getAddress();
     channel = ChannelType.ton;
+    if (window?.platform_type == PlatformType.azen) {
+      channel = PaymentFrom.azen_app;
+    }
     let data = { a, addr, channel, ts, nonce }
     let result = Tools.sortAndStringify(data)
     let signature = Tools.generateLocalSignature(result)
@@ -1844,7 +1894,10 @@ export class ApiService {
    */
   async paycheckin(type: number) {
     let data = { skuid: 1001, order_type: type, num: 1, pay_type: "usd", payment_from: "" }
-    if (window?.playdeckIsOpen) {
+    if (window?.platform_type == PlatformType.azen) {
+      data["payment_from"] = PaymentFrom.azen_app;
+    }
+    else if (window?.playdeckIsOpen) {
       data["payment_from"] = "playdeck"
     }
     let response = await this.http.post<PurchaseCreateResponse>('/paycheckin', data, { auth: true });
@@ -2007,6 +2060,14 @@ export class ApiService {
    */
   async shareGame(_gid?: number): Promise<ApiMsg<ShareRewardResponse>> {
     const response = await ApiService.ins.Reportaction("share");
+
+    if (window?.platform_type == PlatformType.azen) {
+      const share_reult: SuccessReult = await AZEN_Ctrl.ins.sendPostMessage('share');
+      if (response?.response?.data?.gotcoin) {
+        this.getUserinfo();
+      }
+      return response;
+    }
     if (CC_DEBUG) {
       console.log("shareGame");
       cc.game.emit(NameTs.ACTIVATED);
@@ -2980,10 +3041,32 @@ export class ApiService {
    * @param addr 钱包地址
    * @returns 奖励领取结果
    */
-  async getMineReward(addr: string): Promise<ApiMsg<MiningRewardResponse>> {
+  async getMineReward(addr?: string): Promise<ApiMsg<MiningRewardResponse>> {
     const response = await this.http.post<MiningRewardResponse>(
       '/getminereward',
-      { addr },
+      {
+        addr
+      },
+      { auth: true }
+    );
+
+    if (response.response?.success) {
+      console.log('领取挖矿奖励成功:', response.response.data);
+    }
+    return response;
+  }
+
+  /**
+   * 直接使用游戏币购买挖矿奖励
+   * @param addr 钱包地址
+   * @returns 奖励领取结果
+   */
+  async getDirectlyMineReward(addr?: string): Promise<ApiMsg<MiningDirectRewardResponse>> {
+    const response = await this.http.post<MiningDirectRewardResponse>(
+      '/directlyclaimminingrewards',
+      {
+        addr
+      },
       { auth: true }
     );
 
@@ -2998,10 +3081,16 @@ export class ApiService {
  * @returns 上报结果
  */
   async reportMineVideo(): Promise<ApiMsg<ApiResponse>> {
+    let ts = TimeTools._ins.getNowTime()
+    let nonce = Tools.getSuiJiNonce();
+    let data = { ts, nonce }
+    let result = Tools.sortAndStringify(data)
+    let signature = Tools.generateLocalSignature(result)
+    let headers = { "X-Signature": signature }
     const response = await this.http.post<ApiResponse>(
       '/reportminevideo',
-      {},
-      { auth: true }
+      { ts, nonce },
+      { headers, auth: true }
     );
 
     if (response.response?.success) {
@@ -3015,10 +3104,16 @@ export class ApiService {
   * @returns 挖矿结果
   */
   async mining(): Promise<ApiMsg<MiningResponse>> {
+    let ts = TimeTools._ins.getNowTime()
+    let nonce = Tools.getSuiJiNonce();
+    let data = { ts, nonce }
+    let result = Tools.sortAndStringify(data)
+    let signature = Tools.generateLocalSignature(result)
+    let headers = { "X-Signature": signature }
     const response = await this.http.post<MiningResponse>(
       '/mining',
-      {},
-      { auth: true }
+      { ts, nonce },
+      { headers, auth: true }
     );
 
     if (response.response?.success) {
@@ -3494,4 +3589,18 @@ export class ApiService {
   //     UIManager.ins.showToast(t("tips.paymentPending"));
   //   }
   // }
+
+
+  /**
+   * 获取azen汇率
+   */
+  async getAzenRate() {
+    const response = await this.http.get<AzenRateResponse>(
+      '/apirate',
+      { auth: true, url: 'https://screwit.vazhenina.com/azenapi' }
+    );
+    console.log('获取azen汇率:', response.response.data);
+
+    return response;
+  }
 }

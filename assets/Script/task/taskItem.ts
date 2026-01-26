@@ -2,11 +2,14 @@ import { AssistCtr } from "../Assist/AssistCtr";
 import { AdPosition } from "../common/AdPosition";
 import NameTs from "../common/NameTs";
 import pageTs from "../common/pageTs";
+import { AZEN_Ctrl } from "../ctrl/AZEN_Ctrl";
+import { PlatformType } from "../ctrl/Platform_Type";
 import { getLanguage, Language, t } from "../Language/LanguageData";
 import PageManage from "../PageManage";
 import { UrlConst } from "../server/UrlConst";
 import AdController from "../server/xmsdk_cocos/AD/AdController";
 import soundController from "../soundController";
+import { AdManager } from "../tg/AdManager";
 import { ApiService } from "../tg/ApiService";
 import { Global } from "../tg/Global";
 import TrackMgr from "../TrackMgr/TrackMgr";
@@ -151,7 +154,12 @@ export default class taskItem extends cc.Component {
                 this.setBtnState(true, false, false);
                 this._go_task = async () => {
                     await ApiService.ins.completeExchangeTask(data.id);
-                    if (data.jump_url.startsWith('https://t.me')) {
+                    console.log('openLink', data);
+
+                    if (window?.platform_type == PlatformType.azen) {
+                        AZEN_Ctrl.ins.sendPostMessage('openLink', data.jump_url);
+                    }
+                    else if (data.jump_url.startsWith('https://t.me')) {
                         Global.ins.openTelegramLink(data.jump_url);
                     } else {
                         Global.ins.openLink(data.jump_url)
@@ -213,7 +221,10 @@ export default class taskItem extends cc.Component {
                     this.isCanLingQu()
                 } else {
                     this._go_task = async () => {
-                        this.closeBtn();
+                        AdManager.showVideoAd(async (data) => {
+                            this.closeBtn();
+                        }, () => {
+                        })
                     }
                 }
                 break;
@@ -346,7 +357,7 @@ export default class taskItem extends cc.Component {
         this.Progress.progress = this.initData.task_progress / this.initData.target_value;
     }
 
-    
+
     private isCanLingQu() {
         if (this.initData.can_receive == 1) {
             this.setBtnState(false, false, true);

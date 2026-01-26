@@ -23,7 +23,7 @@ export const languages: languagesData = {
         'sell': 'Jual',
         'withdrawableBalance': 'Saldo Penarikan',
         'withdrawalMin': 'Bisa ditarik saat mencapai ${0} TON',
-        'withdrawalMinAZEN': 'Bisa ditarik saat mencapai ${0} AZEN',
+        'withdrawalMinAZEN': 'Bisa ditarik saat mencapai ${0} $AZEN',
         'walletBinding': 'Penyambungan Dompet',
         'unlinkWallet': 'Anda tidak memiliki dompet yang terhubung',
         'connect': 'Hubungkan Dompet',
@@ -89,7 +89,8 @@ export const languages: languagesData = {
         'mineTon': 'Penambangan TON',
         'ad': 'Iklan',
         'rule': 'Aturan',
-        'ruleDesc': '1. Hadiah hanya bisa dikumpulkan melalui portal iklan di halaman ini\n\n2. Menonton iklan secara penuh akan menambah progres\n\n3. Setiap peningkatan progres akan menambah hadiah dalam jumlah acak\n\n4. Setelah progres selesai, hadiah akan masuk ke saldo dompet\n\n5. Hanya dengan berhasil mengundang pemain baru untuk bergabung dalam permainan, Anda bisa mendapatkan kesempatan Super Double\n\n6. Hanya ada satu kesempatan Super Double per hari',
+        'ruleDesc': '1. Hadiah hanya dapat diperoleh dengan mengumpulkan progres melalui portal iklan di antarmuka ini\n\n2. Progres dapat dikumpulkan dengan menonton iklan secara lengkap\n\n3. Setiap peningkatan progres dapat mengumpulkan jumlah hadiah secara acak\n\n4. Setelah selesai, hadiah akan masuk ke saldo dompet\n\n5. Anda dapat menghabiskan 500.000 koin CT untuk langsung mendapatkan satu hadiah. Tiga kali sehari. Setiap interval 4 jam',
+        'ruleDesc2': '1. Setiap kali pemain melakukan penarikan, jumlah akumulasi dalam jackpot akan bertambah sesuai\n2. Penyelesaian jackpot setiap hari Minggu pukul 24.00\n3. Saat menyelesaikan jackpot, jumlah jackpot akan dibagi rata berdasarkan jumlah absensi',
 
         'CardBag': 'Paket kartu',
         'Card': 'Kartu',
@@ -335,6 +336,8 @@ export const languages: languagesData = {
         'noEmptySpace': 'Tidak ada lahan kosong',
         'noEmptySpace2': 'gabungkan atau daur ulang menara dulu!',
 
+        "pay": "Pembayaran",
+        'aZen': '$AZEN',
     },
     'guide': {
         'tips_1': 'Mendapatkan peti dan kunci!',

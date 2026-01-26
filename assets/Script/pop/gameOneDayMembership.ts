@@ -1,4 +1,4 @@
-import { log } from "console";
+
 import { AssistCtr } from "../Assist/AssistCtr";
 import baseTs from "../base/baseTs";
 import { BuyType } from "../common/PropConst";
@@ -38,27 +38,16 @@ export default class gameOneDayMembership extends baseTs {
 
     private isClick = false;
     async clickBuy() {
-        if (this.isClick) return;
+        if (this.isClick) {
+            AssistCtr.showToastTip(t('tips.paymentPending'));
+            return;
+        }
         this.isClick = true;
 
         soundController.singleton.clickAudio();
         const msg = await ApiService.ins.paycheckin(BuyType.OneDayVIP);
         const rsp = msg?.response;
         if (msg.status === 200 && rsp && rsp.success) {
-            // const m = await ApiService.ins.purchaseDone(rsp.data.oid);
-            // if (m.status === 200 && m.response?.success) {
-            //     AssistCtr.showToastTip(t('tips.buy_success'));
-            //     let response1 = await ApiService.ins.getUserinfo();
-            //     if (response1 && response1?.success) {
-            //         if (response1.data.userdata.vip_type == 1 || response1.data.userdata.vip_type >= 3) {
-            //             Global.ins.ondayvipcd = response1.data.ondayvipcd;
-            //             console.log("Global.ins.ondayvipcd=", Global.ins.ondayvipcd);
-            //             cc.game.emit(NameTs.BUY_ONEDAYVIP_SUCCESS);
-            //             this.init();
-            //         }
-            //     }
-            // }
-
             try {
                 Global.ins.payment(rsp.data, (status) => {
                     console.log(`tg star pay status :${status}`);
@@ -92,9 +81,12 @@ export default class gameOneDayMembership extends baseTs {
                         checkFun(5);
                     }
                     this.isClick = false;
+                }, ()=>{
+                    this.isClick = false;
                 })
             } catch (error) {
                 console.log(error);
+                this.isClick = false;
             }
         }
         else {

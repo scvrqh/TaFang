@@ -1,5 +1,7 @@
 
 import Singleton from "../base/Singleton";
+import { AZEN_Ctrl } from "../ctrl/AZEN_Ctrl";
+import { PlatformType } from "../ctrl/Platform_Type";
 import { Tools } from "../util/Tools";
 import util from "../util/util";
 import { ApiService } from "./ApiService";
@@ -221,7 +223,11 @@ export class Global extends Singleton {
         return isWeek
     }
 
-    payment(order, cb) {
+    payment(order, cb, failcb) {
+        if (window?.platform_type == PlatformType.azen) {
+            AZEN_Ctrl.ins.azenPay(order, cb, failcb);
+            return
+        }
         if (window?.playdeckIsOpen) {
             this.set_playdeck_invoiceClosed_cb(cb)
             var amount = Math.floor(order.usd / 0.495 * 25)
@@ -255,6 +261,10 @@ export class Global extends Singleton {
     }
 
     public openTelegramLink(url: string) {
+        if (window?.platform_type == PlatformType.azen) {
+            AZEN_Ctrl.ins.sendPostMessage('openLink', url);
+            return;
+        }
         if (CC_DEBUG) {
             console.error("telegram web app is not inited!");
             return null;
@@ -263,6 +273,10 @@ export class Global extends Singleton {
     }
 
     public openLink(url: string) {
+        if (window?.platform_type == PlatformType.azen) {
+            AZEN_Ctrl.ins.sendPostMessage('openLink', url);
+            return;
+        }
         if (CC_DEBUG) {
             console.error("telegram web app is not inited!");
             return null;

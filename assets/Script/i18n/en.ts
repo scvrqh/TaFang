@@ -23,7 +23,7 @@ export const languages: languagesData = {
         'sell': 'Sell',
         'withdrawableBalance': 'withdrawable balance',
         'withdrawalMin': 'Withdrawal is available when the amount reaches ${0} TON',
-        'withdrawalMinAZEN': 'Withdrawal is available when the amount reaches ${0} AZEN',
+        'withdrawalMinAZEN': 'Withdrawal is available when the amount reaches ${0} $AZEN',
         'walletBinding': 'Wallet Binding',
         'unlinkWallet': 'You do not have any link to the wallet',
         'connect': 'connect',
@@ -89,7 +89,8 @@ export const languages: languagesData = {
         'mineTon': 'Mine Ton',
         'ad': 'AD',
         'rule': 'Rules',
-        'ruleDesc': '1. Rewards can only be accumulated through the ad portal on this page\n\n2. Progress is accumulated by completing and watching ads\n\n3. Each progress increase adds a random amount of reward\n\n4. Upon completion, rewards will be deposited into your wallet balance\n\n5. You can only get a Super Double chance by successfully inviting new players to join the game\n\n6. There is only one Super Double chance per day',
+        'ruleDesc': '1. Rewards can only be obtained by accumulating progress through the ad portal on this interface\n\n2. Progress can be accumulated by completely watching ads\n\n3. Each progress increase can accumulate a random amount of rewards\n\n4. After completion, rewards will enter the wallet balance\n\n5. You can spend 500,000 CT coins to immediately obtain one reward. Three times per day. Each interval is 4 hours',
+        'ruleDesc2': '1. Every time a player withdraws, the accumulated amount in the prize pool will correspondingly increase\n2. Settlement of prize pool every Sunday at 24:00\n3. When settling the prize pool, the prize pool amount will be divided equally based on the number of sign ins',
 
         'CardBag': 'Card Bag',
         'Card': 'Card',
@@ -335,6 +336,8 @@ export const languages: languagesData = {
         'noEmptySpace': 'No empty space left.',
         'noEmptySpace2': 'Please merge or recycle turrets first!',
 
+        "pay": "Payment",
+        'aZen': '$AZEN',
     },
     'guide': {
         'tips_1': 'You\'ve obtained a box and a key!',

@@ -39,6 +39,7 @@ interface RequestConfig {
   auth?: boolean;
   /** 重复请求处理模式 'reject': 直接拒绝 | 'queue': 进入队列等待 */
   repeatMode?: 'reject' | 'queue';
+  url?: string;
 }
 
 /**
@@ -235,7 +236,8 @@ export default class HttpClient {
 
     try {
       const headers = await this.prepareHeaders(config); // 准备请求头
-      const url = `${this.baseUrl}${endpoint}`; // 构建完整的URL路径
+      const baseUrl = config?.url ? config.url : this.baseUrl;
+      const url = `${baseUrl}${endpoint}`; // 构建完整的URL路径
       const body = data ? JSON.stringify(data) : null;
       console.log(endpoint, 'body', body);
 

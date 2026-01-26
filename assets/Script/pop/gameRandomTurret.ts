@@ -1,4 +1,3 @@
-import { log } from "console";
 import { AssistCtr } from "../Assist/AssistCtr";
 import baseTs from "../base/baseTs";
 import { t } from "../Language/LanguageData";
@@ -266,7 +265,10 @@ export default class gameRandomTurret extends baseTs {
 
     private isClick = false;
     async clickBuy() {
-        if (this.isClick) return;
+        if (this.isClick) {
+            AssistCtr.showToastTip(t('tips.paymentPending'));
+            return;
+        }
         this.isClick = true;
 
         soundController.singleton.clickAudio();
@@ -311,6 +313,8 @@ export default class gameRandomTurret extends baseTs {
                         }
                         checkFun(5);
                     }
+                    this.isClick = false;
+                }, ()=>{
                     this.isClick = false;
                 })
             } catch (error) {

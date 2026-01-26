@@ -138,7 +138,10 @@ export default class gamePass extends baseTs {
 
     private isClick = false;
     async clickBuy() {
-        if (this.isClick) return;
+        if (this.isClick) {
+            AssistCtr.showToastTip(t('tips.paymentPending'));
+            return;
+        }
         this.isClick = true;
 
         soundController.singleton.clickAudio();
@@ -186,6 +189,8 @@ export default class gamePass extends baseTs {
                         }
                         checkFun(5);
                     }
+                    this.isClick = false;
+                }, ()=>{
                     this.isClick = false;
                 })
             } catch (error) {

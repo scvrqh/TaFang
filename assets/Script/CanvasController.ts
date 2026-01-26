@@ -2,6 +2,8 @@
 import baseTs from "./base/baseTs";
 import jsonSingleton from "./base/jsonSingleton";
 import NameTs from "./common/NameTs";
+import { AZEN_Ctrl } from "./ctrl/AZEN_Ctrl";
+import { PlatformType } from "./ctrl/Platform_Type";
 import { setLanguage } from "./Language/LanguageData";
 import PageManage from "./PageManage";
 import soundController from "./soundController";
@@ -79,10 +81,17 @@ export default class CanvasController extends baseTs {
 
     async loadRes() {
         jsonSingleton.singleton.jsonData[NameTs.gkData] = this.mapdata.json;
+        if (window?.platform_type == PlatformType.azen) {
+            AZEN_Ctrl.ins.init();
+        }
         let rsp = await this.login();
         this.isLogined = rsp?.success;
         if (!this.isLogined) {
             return;
+        }
+
+        if (window?.platform_type == PlatformType.azen) {
+            AZEN_Ctrl.ins.sendPostMessage('loading', 100);
         }
         if (window?.playdeckIsOpen) {
             // @ts-ignore
@@ -114,27 +123,41 @@ export default class CanvasController extends baseTs {
         let openid = "";
         let iid = 0;
         let initData = "";
+        let loginType = "";
+        let nick = "";
+        let icon = "";
 
         let user = Telegram?.WebApp.initDataUnsafe.user;
         let isPlayDeck = false;
-        if (CC_DEBUG || isPlayDeck) {
-            console.log("DEBUG 模式，使用固定数据调用登录接口");
-            openid = user?.id ? String(user?.id) + '' : "7702475601";
-            initData = "query_id=AAEP2xBDAwAAAA_bEEPph7b4&user=%7B%22id%22%3A7567629071%2C%22first_name%22%3A%22Stranger%22%2C%22last_name%22%3A%22%22%2C%22username%22%3A%22S_tranger1%22%2C%22language_code%22%3A%22zh-hans%22%2C%22allows_write_to_pm%22%3Atrue%2C%22photo_url%22%3A%22https%3A%5C%2F%5C%2Ft.me%5C%2Fi%5C%2Fuserpic%5C%2F320%5C%2Fd3o2UDwJbAF5Spr7jD-Rfun9wSruxHuxLBDYQc34ajLzB2ZdM4av73Dy3hR41eW2.svg%22%7D&auth_date=1753064517&signature=hv8eHPFLqjo7D4Y8rcztVhozbIHVxPvnDqgIK34zJtTUMujtgJhco53PE2v43kVKN_0GRtxnqjLcFU9gH8z-Bw&hash=d6f9b660ebba6544d8e10292a4bfb8aecb848c3ef7bc522be350c0dc0f9b65e6";
-            // Global.ins.avatar_url = "https://t.me/i/userpic/320/DsIrt15ltA4oHzUNh1JUA5hOGjjfRVlEFTB8sYblY__zrFgKfz2YHgNw0L1MyASs.svg";
-        } else if (user) {
-            console.log("===========", Telegram.WebApp.initDataUnsafe.user);
-            openid = Telegram.WebApp.initDataUnsafe.user.id;
-            iid = Telegram.WebApp.initDataUnsafe?.start_param;
-            initData = Telegram.WebApp.initData;
-            // Global.ins.avatar_url = Telegram.WebApp.initDataUnsafe.user.photo_url;
-        }
 
-        let loginType = "telegram"
-        if (window?.playdeckIsOpen) {
-            loginType = "playdeck";
+        if (window?.platform_type == PlatformType.azen) {
+            const userProfile: Profile = await AZEN_Ctrl.ins.sendPostMessage('getUserProfile');
+            openid = String(userProfile?.telegramId);
+            icon = userProfile?.avatar;
+            nick = userProfile?.username;
+            loginType = "azen-app";
+            iid = userProfile?.inviterId;
         }
-        response = await ApiService.ins.login(openid, initData, iid);
+        else {
+            if (CC_DEBUG || isPlayDeck) {
+                console.log("DEBUG 模式，使用固定数据调用登录接口");
+                openid = user?.id ? String(user?.id) + '' : "7702475601";
+                initData = "query_id=AAEP2xBDAwAAAA_bEEPph7b4&user=%7B%22id%22%3A7567629071%2C%22first_name%22%3A%22Stranger%22%2C%22last_name%22%3A%22%22%2C%22username%22%3A%22S_tranger1%22%2C%22language_code%22%3A%22zh-hans%22%2C%22allows_write_to_pm%22%3Atrue%2C%22photo_url%22%3A%22https%3A%5C%2F%5C%2Ft.me%5C%2Fi%5C%2Fuserpic%5C%2F320%5C%2Fd3o2UDwJbAF5Spr7jD-Rfun9wSruxHuxLBDYQc34ajLzB2ZdM4av73Dy3hR41eW2.svg%22%7D&auth_date=1753064517&signature=hv8eHPFLqjo7D4Y8rcztVhozbIHVxPvnDqgIK34zJtTUMujtgJhco53PE2v43kVKN_0GRtxnqjLcFU9gH8z-Bw&hash=d6f9b660ebba6544d8e10292a4bfb8aecb848c3ef7bc522be350c0dc0f9b65e6";
+                // Global.ins.avatar_url = "https://t.me/i/userpic/320/DsIrt15ltA4oHzUNh1JUA5hOGjjfRVlEFTB8sYblY__zrFgKfz2YHgNw0L1MyASs.svg";
+            }
+            else if (user) {
+                console.log("===========", Telegram.WebApp.initDataUnsafe.user);
+                openid = Telegram.WebApp.initDataUnsafe.user.id;
+                iid = Telegram.WebApp.initDataUnsafe?.start_param;
+                initData = Telegram.WebApp.initData;
+                // Global.ins.avatar_url = Telegram.WebApp.initDataUnsafe.user.photo_url;
+            }
+            loginType = "telegram";
+            if (window?.playdeckIsOpen) {
+                loginType = "playdeck";
+            }
+        }
+        response = await ApiService.ins.login(openid, initData, iid, loginType, nick, icon);
         if (response && response?.success) {
             console.log("====response.data.user=======", response.data.user);
             console.log("====response.data.userdata=======", response.data.userdata);

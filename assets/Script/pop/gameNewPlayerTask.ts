@@ -106,7 +106,8 @@ export default class gameNewPlayerTask extends baseTs {
             toggleItems[i].getComponent(cc.Button).interactable = !toggleItems[i].getChildByName("suo").active;
         }
 
-        this.rewardTonLabel.string = data.rewardTon + "Ton"
+        // this.rewardTonLabel.string = data.rewardTon + "$AZEN"
+        this.rewardTonLabel.string = Math.floor(data?.rewardTon) + "$AZEN"
         if (this.lable_progress) {
             this.lable_progress.string = t("main.提现进度") + `: ${data.progress}/${data.limit}`;
         }

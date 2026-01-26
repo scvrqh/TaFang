@@ -1,5 +1,4 @@
 
-import { log } from "console";
 import baseTs from "../base/baseTs";
 import { gameNumerical, propType } from "../common/faceTs";
 import NameTs from "../common/NameTs";

@@ -56,7 +56,7 @@ export default class gameKingPao extends baseTs {
     init(data: CheckInInfoData) {
         this.isFirst = true;
         this.tipsNode.active = false;
-        this.moneyLabel.string = `${data.pool}`;
+        this.moneyLabel.string = `${Math.floor(data.azenpool)} $AZEN`;
         this.checkInNumLabel.string = `${data.signcnt}`;
         // let endTimes = data.cd * 1000
         this._curSeconds = data.cd;
@@ -72,25 +72,25 @@ export default class gameKingPao extends baseTs {
         }
 
         let marquee = [
-            { "msg": `${t('main.恭喜')}${"ID:78***15"}${t('main.提现金额')}${"0.2Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:56***87"}${t('main.提现金额')}${"0.4Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:81***27"}${t('main.提现金额')}${"0.2Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:32***11"}${t('main.提现金额')}${"0.5Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:51***93"}${t('main.提现金额')}${"0.3Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:33***71"}${t('main.提现金额')}${"0.2Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:71***00"}${t('main.提现金额')}${"0.3Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:65***22"}${t('main.提现金额')}${"0.4Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:31***87"}${t('main.提现金额')}${"0.5Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:22***81"}${t('main.提现金额')}${"0.2Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:55***18"}${t('main.提现金额')}${"0.4Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:33***79"}${t('main.提现金额')}${"0.2Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:11***57"}${t('main.提现金额')}${"0.2Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:34***31"}${t('main.提现金额')}${"0.5Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:81***53"}${t('main.提现金额')}${"0.3Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:34***88"}${t('main.提现金额')}${"0.2Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:75***46"}${t('main.提现金额')}${"0.3Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:85***32"}${t('main.提现金额')}${"0.4Ton"}`, "time": '' },
-            { "msg": `${t('main.恭喜')}${"ID:21***48"}${t('main.提现金额')}${"0.5Ton"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:78***15"}${t('main.提现金额')}${"0.2$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:56***87"}${t('main.提现金额')}${"0.4$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:81***27"}${t('main.提现金额')}${"0.2$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:32***11"}${t('main.提现金额')}${"0.5$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:51***93"}${t('main.提现金额')}${"0.3$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:33***71"}${t('main.提现金额')}${"0.2$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:71***00"}${t('main.提现金额')}${"0.3$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:65***22"}${t('main.提现金额')}${"0.4$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:31***87"}${t('main.提现金额')}${"0.5$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:22***81"}${t('main.提现金额')}${"0.2$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:55***18"}${t('main.提现金额')}${"0.4$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:33***79"}${t('main.提现金额')}${"0.2$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:11***57"}${t('main.提现金额')}${"0.2$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:34***31"}${t('main.提现金额')}${"0.5$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:81***53"}${t('main.提现金额')}${"0.3$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:34***88"}${t('main.提现金额')}${"0.2$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:75***46"}${t('main.提现金额')}${"0.3$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:85***32"}${t('main.提现金额')}${"0.4$AZEN"}`, "time": '' },
+            { "msg": `${t('main.恭喜')}${"ID:21***48"}${t('main.提现金额')}${"0.5$AZEN"}`, "time": '' },
         ]
 
         let list = [];
@@ -150,7 +150,10 @@ export default class gameKingPao extends baseTs {
 
     private isClick = false;
     async clickBuy_CheckIn() {
-        if (this.isClick) return;
+        if (this.isClick) {
+            AssistCtr.showToastTip(t('tips.paymentPending'));
+            return;
+        }
         this.isClick = true;
         soundController.singleton.clickAudio();
         const msg = await ApiService.ins.paycheckin(BuyType.PayCheckin);
@@ -182,6 +185,8 @@ export default class gameKingPao extends baseTs {
                         checkFun(5);
                     }
                     this.isClick = false;
+                }, () => {
+                    this.isClick = false;
                 })
             } catch (error) {
                 console.log(error);
@@ -202,14 +207,17 @@ export default class gameKingPao extends baseTs {
     }
 
     clickCloseTips() {
+        soundController.singleton.clickAudio();
         this.tipsNode.active = false;
     }
 
     clickCloseRule() {
+        soundController.singleton.clickAudio();
         this.ruleNode.active = false;
     }
 
     clickOpenRule(e, index) {
+        soundController.singleton.clickAudio();
         this.ruleNode.active = true;
     }
 }

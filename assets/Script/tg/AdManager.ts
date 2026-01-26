@@ -1,5 +1,7 @@
 
 import { RELEASE_TYPE_ENUM } from "../common/PropConst";
+import { AZEN_Ctrl } from "../ctrl/AZEN_Ctrl";
+import { PlatformType } from "../ctrl/Platform_Type";
 import { ApiService } from "./ApiService";
 import { TelegramPlatform } from "./TelegramPlatform";
 
@@ -23,6 +25,14 @@ export class AdManager {
      * @param errorBack  视频失败回调
      */
     public static showVideoAd(finishBack?: Function, errorBack?: Function, data?: number, freeType?: number) {
+        if (window?.platform_type == PlatformType.azen) {
+            AZEN_Ctrl.ins.show_reward_video((d) => {
+                if (d == 1) {
+                    ApiService.ins.Reportaction("ads");
+                    if (finishBack) { finishBack(); };
+                }
+            });
+        }
         if (!this.openAd) { return; }
         console.log("广告类型=====", this.releaseType);
         if (CC_DEBUG) {

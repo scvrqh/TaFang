@@ -9,7 +9,6 @@ import { AssistCtr } from "../Assist/AssistCtr";
 import { Tools } from "./Tools";
 import UserData from "../data/userData";
 import { ApiService } from "../tg/ApiService";
-import { log } from "console";
 import PageManage from "../PageManage";
 import { Global } from "../tg/Global";
 import pageTs from "../common/pageTs";

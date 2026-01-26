@@ -1,4 +1,3 @@
-import { log } from "console";
 import AStar from "../base/AStart";
 import baseTs from "../base/baseTs";
 import { gamePass, gameState, monsterInfo } from "../common/faceTs";

@@ -82,6 +82,17 @@ export default class ui extends baseTs {
             this.updateData(res);
         }, this);
 
+        cc.game.on(NameTs.UPDATE_PRODUCT_NUM, (res) => {
+            console.log('UPDATE_PRODUCT_NUM', res);
+            
+            if (!res) {
+                console.log('null coinLabel');
+                return;
+            }
+            util.userData.coin = res;
+            this.coinLabel.string = String(res);
+        }, this);
+
         this.productNum = gameNumerical.ProductTime;
 
         this.updateData(updateType.product);
@@ -288,6 +299,10 @@ export default class ui extends baseTs {
         this.showPage(pageTs.pageName.GamePass, null);
     }
 
+    async clickMining() {
+        soundController.singleton.clickAudio();
+        this.showPage(pageTs.pageName.GameMining, null);
+    }
     /**
      * 点击物理返回键
      */
